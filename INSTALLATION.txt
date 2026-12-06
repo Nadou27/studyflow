@@ -1,0 +1,10 @@
+STUDYFLOW FOUNDATION — INSTALLATION
+1. In the existing C:\devmob\StudyFlow project, verify git status. If you have personal code changes, back them up first. The intended replacement files are lib/main.dart, test/widget_test.dart, and the four empty models. No .git, AGENTS.md, pubspec.yaml, or lockfile is supplied or overwritten by this ZIP.
+2. Extract this ZIP. Copy the lib, test and docs folders into the existing project root, merge directories, accept replacement of the starter files only. Do not create a nested StudyFlow project.
+3. In VS Code terminal at the project root, run one command at a time:
+   flutter pub add provider shared_preferences google_fonts share_plus intl uuid
+   dart format lib test
+   flutter analyze
+   flutter test
+4. Run flutter run on your Android device/emulator to check five tabs. They are placeholders, not the final screens. If an error appears stop and keep its output. Do not push yet.
+5. After successful checks, review git diff and git status, align both SDK versions, commit the approved source, dependency and generated plugin registration changes, then push. Student 2 should inspect/back up existing local modifications before pulling; never discard personal work. Do not re-run flutter pub add on Student 2: use flutter pub get from committed lockfile.
