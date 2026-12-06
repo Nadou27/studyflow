@@ -8,6 +8,8 @@ import 'theme/app_theme.dart';
 
 import 'package:intl/date_symbol_data_local.dart';
 
+import 'screens/startup/splash_screen.dart';
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting();
@@ -57,7 +59,7 @@ class StudyFlowApp extends StatelessWidget {
       title: 'StudyFlow',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(useInter: useInter),
-      home: const MainNavigation(),
+      home: const SplashScreen(child: MainNavigation()),
     ),
   );
 }

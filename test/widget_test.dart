@@ -14,6 +14,8 @@ void main() {
     final state = AppState(storage: MemoryStorage());
     await state.load();
     await tester.pumpWidget(StudyFlowApp(state: state, useInter: false));
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     expect(
       tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
