@@ -42,7 +42,7 @@ class _GradesScreenState extends State<GradesScreen> {
     Grade? result;
 
     try {
-      result = await showDialog<Grade>(
+      final route = DialogRoute<Grade>(
         context: context,
         builder: (dialogContext) {
           return AlertDialog(
@@ -165,6 +165,14 @@ class _GradesScreenState extends State<GradesScreen> {
           );
         },
       );
+
+      result = await Navigator.of(
+        context,
+        rootNavigator: true,
+      ).push<Grade>(route);
+
+      await route.completed;
+
     } finally {
       titleController.dispose();
       scoreController.dispose();
