@@ -15,13 +15,6 @@ class MainNavigation extends StatefulWidget {
 
 class _MainNavigationState extends State<MainNavigation> {
   int _index = 0;
-  static const _screens = [
-    HomeScreen(),
-    PlannerScreen(),
-    FocusScreen(),
-    GradesScreen(),
-    InsightsScreen(),
-  ];
   static const _titles = [
     'StudyFlow',
     'My Planner',
@@ -29,15 +22,25 @@ class _MainNavigationState extends State<MainNavigation> {
     'My Grades',
     'Your Insights',
   ];
+  void _select(int index) => setState(() => _index = index);
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: Text(_titles[_index])),
     body: SafeArea(
-      child: IndexedStack(index: _index, children: _screens),
+      child: IndexedStack(
+        index: _index,
+        children: [
+          HomeScreen(
+            onOpenPlanner: () => _select(1),
+            onOpenFocus: () => _select(2),
+          ),
+          const PlannerScreen(),
+          const FocusScreen(),
+          const GradesScreen(),
+          const InsightsScreen(),
+        ],
+      ),
     ),
-    bottomNavigationBar: BottomNavBar(
-      index: _index,
-      onChanged: (index) => setState(() => _index = index),
-    ),
+    bottomNavigationBar: BottomNavBar(index: _index, onChanged: _select),
   );
 }

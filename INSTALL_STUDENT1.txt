@@ -1,0 +1,6 @@
+Extract and copy lib/, test/ and docs/ into the existing StudyFlow project. Replace the existing Home/Planner placeholders, MainNavigation and widget_test only. If you already edited any of these, compare first. Do not replace the rest of lib/; merge the directories. No extra dependencies.
+Run: dart format lib/screens/home lib/screens/planner lib/navigation/main_navigation.dart test/widget_test.dart
+Run: flutter analyze
+Run: flutter test
+Run: flutter run -d chrome
+Read docs/STUDENT1_HANDOFF.md for manual checks. Commit only after validating. Notify Student 2 about the two optional Home callbacks and quick subject creation.

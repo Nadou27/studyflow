@@ -1,0 +1,13 @@
+StudyFlow — Student 1 final polish
+
+Copy lib/, test/ and assets/ into the existing project. This patch only replaces home_screen.dart and widget_test.dart. If either was edited independently, merge rather than overwrite. Keep your previous main.dart fix (initializeDateFormatting).
+
+In pubspec.yaml, under the existing flutter: section, declare the logo asset (do not create a second flutter: or assets: section):
+  assets:
+    - assets/images/studyflow_logo.png
+
+If assets/images/ is already declared, no change is necessary.
+
+Run flutter pub get, dart format lib/screens/home/home_screen.dart test/widget_test.dart, flutter analyze, flutter test. Check Home and all tabs, confirm the logo and the completion message. Android native sharing and device execution still require a real device/emulator test. The default font is retained because of the previously observed google_fonts incompatibility. No shared data model or Student 2 screen changed.
+
+This patch has not been compiled or tested with Flutter in the preparation environment.
